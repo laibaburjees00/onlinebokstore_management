@@ -9,15 +9,35 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware to read JSON data
+// Connect to MongoDB and reuse the connection
+let dbConnection;
+
+const connectDB = () => {
+    if (!dbConnection) {
+        dbConnection = mongoose.connect(process.env.MONGO_URI);
+    }
+    return dbConnection;
+};
+
+// Middleware to read JSON
 app.use(express.json());
 
-// Middleware to log every request
+// Middleware to log requests
 app.use((req, res, next) => {
     console.log(
         `${req.method} ${req.originalUrl} - ${new Date().toLocaleString()}`
     );
     next();
+});
+
+// Connect to database before processing API requests
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
 });
 
 // Welcome route
@@ -37,11 +57,15 @@ app.use((req, res) => {
     });
 });
 
-// Global error-handling middleware
+// Global error handler
 app.use((err, req, res, next) => {
     console.error(err);
 
-    if (err.name === "ValidationError" || err.name === "CastError") {
+    if (
+        err.name === "ValidationError" ||
+        err.name === "CastError" ||
+        err.status === 400
+    ) {
         return res.status(400).json({
             message: err.message
         });
@@ -52,15 +76,12 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Connect MongoDB and start server
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB connected successfully");
-
-        app.listen(PORT, () => {
-            console.log(`Server running on http://localhost:${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.error("MongoDB connection failed:", error.message);
+// Local development server
+if (process.env.NODE_ENV !== "production") {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${5000}`);
     });
+}
+
+// Export Express app for Vercel
+export default app;
