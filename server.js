@@ -78,9 +78,17 @@ app.use((err, req, res, next) => {
 
 // Local development server
 if (process.env.NODE_ENV !== "production") {
-    app.listen(PORT, () => {
-        console.log(`Server running on http://localhost:${5000}`);
-    });
+    connectDB()
+        .then(() => {
+            console.log("MongoDB connected successfully");
+
+            app.listen(PORT, () => {
+                console.log(`Server running on http://localhost:${PORT}`);
+            });
+        })
+        .catch((error) => {
+            console.error("MongoDB connection failed:", error.message);
+        });
 }
 
 // Export Express app for Vercel
