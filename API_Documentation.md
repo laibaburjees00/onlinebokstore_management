@@ -9,7 +9,7 @@ The Online Bookstore Management API is a RESTful backend application developed u
 - MongoDB
 - Mongoose
 - JavaScript
-- PowerShell for API testing
+- Vercel (Deployment)
 
 ## 3. Book Schema
 - title: String (Required)
@@ -19,7 +19,17 @@ The Online Bookstore Management API is a RESTful backend application developed u
 - publishedDate: Date
 - inStock: Boolean (Default: true)
 
-## 4. API Endpoints
+## 4. Features
+- Add new books
+- Retrieve all books
+- Retrieve a book by ID
+- Update book details
+- Delete a book 
+- Search books by author and genre 
+- Pagination support
+- Input validation and error handling 
+
+## 5. API Endpoints
 
 | Method |    Endpoint      |   Description      | Status |
 
@@ -30,7 +40,7 @@ The Online Bookstore Management API is a RESTful backend application developed u
 | PUT     | /api/books/:id    | Update a book         | 200 |
 | DELETE  | /api/books/:id    | Delete a book         | 200 |
 
-## 5. Search and Pagination
+## 6. Search and Pagination
 
 Books can be searched by author and genre.
 
@@ -42,18 +52,43 @@ Pagination is supported through page and limit parameters.
 Example:
 `GET /api/books?page=1&limit=5`
 
-## 6. Error Handling
+## 7. Error Handling
 - 400 Bad Request: Invalid book ID or missing required fields.
 - 404 Not Found: Book or API route does not exist.
 - 500 Internal Server Error: Unexpected server errors.
 
-## 7. Middleware
+## 8. Middleware
 A custom middleware logs the HTTP method, requested endpoint, and timestamp for each request.
 
-## 8. Running the Project
+## 9. Running the Project
 
 1. Install dependencies using `npm install`.
-2. Configure the `.env` file.
+2. Create a .env file and configure MONGO_URI.
 3. Start MongoDB.
 4. Run the server using `npm run dev`.
-5. Access the API at `http://localhost:5000`.
+
+## 10. Security
+
+Environment variables are stored in .env, which is excluded from Git using .gitignore.
+
+## 11. Testing Results
+
+The API was tested using PowerShell and the deployed Vercel application.
+
+| Feature | HTTP Method | Result |
+|---|---|---|
+| Add new books | POST | Passed |
+| Retrieve all books | GET | Passed |
+| Retrieve book by ID | GET | Passed |
+| Update book details | PUT | Passed |
+| Delete books | DELETE | Passed |
+| Search by author | GET | Passed |
+| Search by genre | GET | Passed |
+| Pagination | GET | Passed |
+| Input validation | POST | Passed |
+| Invalid ID error handling | GET | Passed |
+
+## Testing Environment: PowerShell, Vercel, MongoDB Atlas.
+## Deployment Status: Successfully deployed
+
+  
